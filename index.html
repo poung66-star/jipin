@@ -10,7 +10,7 @@ body{margin:0;background:#0f1815;color:#d8d2c0;font-family:"Noto Sans SC","PingF
 main{max-width:520px;margin:0 auto;padding:20px 18px 40px;min-height:100vh}
 h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:28px;line-height:1.35;margin:10px 0 8px;color:#e8e2d0;text-align:center}
 .sub{text-align:center;color:#9aa596;margin:0 0 18px}
-.cat{width:200px;height:260px;margin:8px auto;display:block}.cat svg{width:100%;height:100%;display:block}.btn small{font-weight:400;font-size:13px}
+.cat{width:200px;height:272px;margin:8px auto;display:block}.cat svg{width:100%;height:100%;display:block}.btn small{font-weight:400;font-size:13px}
 .bob{animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .hop{animation:hop .45s ease}
@@ -61,25 +61,25 @@ const Q=[
 {d:3,t:'你现在一共有多少钱?(存款加投资)',o:[['我有一张表',3],['心里有数',2],['很久没算了',1],['不知道',0]]}
 ];
 const RANK=[
-{n:'月光游侠',p:'未入品',g:'俸禄到手,三日散尽,江湖很快乐。',min:0},
-{n:'账房学徒',p:'九品',g:'开始记账了,算盘还不太熟。',min:5},
-{n:'钱庄掌柜',p:'七品',g:'自家的账管得住,偶尔手痒。',min:10},
-{n:'户部主事',p:'五品',g:'钱去了哪里,你大多说得清。',min:14},
-{n:'户部尚书',p:'二品',g:'一国钱粮交给你,皇上睡得着。',min:18},
-{n:'国师',p:'一品',g:'不看盘,不慌张,钱自己会长大。',min:22}
+{n:'月光游侠',p:'未入品',g:'发薪日是皇帝,月底是乞丐。钱包比脸还干净。',min:0},
+{n:'账房学徒',p:'九品',g:'下载了三个记账 app,每个都只记了三天。',min:5},
+{n:'钱庄掌柜',p:'七品',g:'账是管住了,就是大促那天掌柜刚好不在。',min:10},
+{n:'户部主事',p:'五品',g:'钱去哪了你都知道。知道归知道,奶茶照喝。',min:14},
+{n:'户部尚书',p:'二品',g:'朋友找你借钱要先写奏折。皇上都怕你查账。',min:18},
+{n:'国师',p:'一品',g:'你不看盘,盘看你。建议直接开坛收徒。',min:22}
 ];
 const RANK2=[
-{n:'小宫女',p:'刚入宫',g:'月例银子到手,三日花光,宫里很快乐。',min:0},
-{n:'答应',p:'初封',g:'开始攒体己钱了,匣子还很轻。',min:5},
-{n:'贵人',p:'晋位',g:'自己宫里的账管得住,偶尔手痒。',min:10},
-{n:'妃',p:'一宫主位',g:'银子去了哪里,你大多说得清。',min:14},
-{n:'皇贵妃',p:'位同副后',g:'协理六宫的账本交给你,皇后放心。',min:18},
-{n:'皇后',p:'六宫之主',g:'六宫钱粮尽在掌握,不慌不忙。',min:22}
+{n:'小宫女',p:'刚入宫',g:'月例银子活不过三集。',min:0},
+{n:'答应',p:'初封',g:'体己钱匣子摇起来,只有一个铜板的声音。',min:5},
+{n:'贵人',p:'晋位',g:'宫里的账管得住,就是内务府一上新就失忆。',min:10},
+{n:'妃',p:'一宫主位',g:'银子去哪了你门儿清。清归清,首饰照买。',min:14},
+{n:'皇贵妃',p:'位同副后',g:'皇后查账前都要先问过你。六宫没人敢跟你 AA。',min:18},
+{n:'皇后',p:'六宫之主',g:'六宫钱粮尽在掌握。皇上的私房钱藏哪,你也知道。',min:22}
 ];
 const ROBE=[['#9a8f7a','#5e9b76','#4a86b8','#c0504a','#8a5fb0','#3d2f6b'],['#9aa7a0','#e6a5b4','#d77a9a','#c0504a','#b8336a','#d4a017']];
 let mode=0;const RK=()=>mode?RANK2:RANK;
-const TIP=['先存一笔备用金。一般的说法是 3 到 6 个月的开销。','找出你的保单,看一眼保额和限额写多少。','每个月固定投一小笔,先看清楚收多少费用。','把上个月的结单看一遍,只看总数就好。'];
-const PRAISE=['粮仓是满的,遇事不慌。','盔甲穿得整齐,知道自己保了什么。','懂得让钱自己干活。','自己的账,自己最清楚。'];
+const TIP=['<b>你的粮仓,老鼠进去都要含着泪出来。</b><br>先存一笔备用金。一般的说法是 3 到 6 个月的开销。','<b>你上战场只穿了一件 T 恤。</b><br>找出你的保单,看一眼保额和限额写多少。','<b>你的钱在户口里躺平,比你还会休息。</b><br>每个月固定投一小笔,先看清楚收多少费用。','<b>你的钱去哪了?它自己都比你清楚。</b><br>把上个月的结单看一遍,只看总数就好。'];
+const PRAISE=['粮仓满到老鼠都想来打工。','盔甲穿得比谁都整齐,连说明书都看完了。','你的钱比你勤快,天天在外面打工。','你对自己的账,比对前任还清楚。'];
 
 function hat(r,m){
  const G=' stroke="#b8a878" stroke-width="3"';
@@ -101,40 +101,56 @@ function hat(r,m){
  return H[m][r];
 }
 function catSVG(r,anim,m){
- m=m===undefined?mode:m;const e=anim?' class="eye"':'',C=ROBE[m][r],F='#f3ecd9';
- const head='<path d="M46 96 L52 46 L88 74 Z" fill="'+F+'"/><path d="M154 96 L148 46 L112 74 Z" fill="'+F+'"/>'
- +'<path d="M56 82 L58 58 L76 74 Z" fill="#e3a9a0"/><path d="M144 82 L142 58 L124 74 Z" fill="#e3a9a0"/>'
- +'<ellipse cx="100" cy="126" rx="66" ry="58" fill="'+F+'"/>'
- +'<ellipse'+e+' cx="76" cy="122" rx="10" ry="14" fill="#2a2320"/><ellipse'+e+' cx="124" cy="122" rx="10" ry="14" fill="#2a2320"/>'
- +'<circle cx="80" cy="116" r="4.5" fill="#fff"/><circle cx="128" cy="116" r="4.5" fill="#fff"/><circle cx="73" cy="128" r="2" fill="#fff"/><circle cx="121" cy="128" r="2" fill="#fff"/>'
- +(m?'<path d="M64 112 l-8 -5 M136 112 l8 -5" stroke="#2a2320" stroke-width="2.5" stroke-linecap="round"/>':'')
- +'<ellipse cx="58" cy="144" rx="11" ry="7" fill="#f2a6a0" opacity=".8"/><ellipse cx="142" cy="144" rx="11" ry="7" fill="#f2a6a0" opacity=".8"/>'
- +'<path d="M95 138 L105 138 L100 144 Z" fill="#c97b70"/><path d="M100 144 Q92 154 84 148 M100 144 Q108 154 116 148" fill="none" stroke="#2a2320" stroke-width="2.5" stroke-linecap="round"/>'
- +hat(r,m);
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260" width="200" height="260">'
- +'<circle cx="100" cy="138" r="98" fill="#24382f" stroke="#b8a878" stroke-opacity=".5" stroke-width="2"/>'
- +'<path d="M138 222 Q180 220 172 182" fill="none" stroke="'+F+'" stroke-width="13" stroke-linecap="round"/>'
- +'<ellipse cx="80" cy="244" rx="15" ry="8" fill="'+F+'"/><ellipse cx="120" cy="244" rx="15" ry="8" fill="'+F+'"/>'
- +'<path d="M62 150 Q100 134 138 150 L154 238 Q100 250 46 238 Z" fill="'+C+'" stroke="#0f1815" stroke-opacity=".35" stroke-width="2"/>'
- +'<path d="M82 146 L100 178 L118 146" fill="none" stroke="#f3ecd9" stroke-width="6" stroke-linejoin="round"/>'
- +'<rect x="55" y="194" width="90" height="11" rx="3" fill="#f1d27a"/><rect x="93" y="191" width="14" height="17" rx="3" fill="#e8e2d0" stroke="#8a6d1a" stroke-width="1.5"/>'
- +'<path d="M64 154 Q34 174 42 206 L62 202 Q58 182 76 168 Z" fill="'+C+'" stroke="#0f1815" stroke-opacity=".35" stroke-width="2"/>'
- +'<path d="M136 154 Q166 174 158 206 L138 202 Q142 182 124 168 Z" fill="'+C+'" stroke="#0f1815" stroke-opacity=".35" stroke-width="2"/>'
- +'<circle cx="52" cy="207" r="10" fill="'+F+'"/><circle cx="148" cy="207" r="10" fill="'+F+'"/>'
- +'<circle cx="150" cy="198" r="11" fill="#f1c84a" stroke="#8a6d1a" stroke-width="2"/><rect x="146" y="194" width="8" height="8" fill="#24382f"/>'
- +'<g transform="translate(22,4) scale(.78)">'+head+'</g></svg>';
+ m=m===undefined?mode:m;const C=ROBE[m][r],F='#fbf3e1',O='#4a3728',S=' stroke="'+O+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+ const I=m?['#5a2b45','#e58fb0']:['#22344f','#63b6cf'];
+ function eye(cx){const g=anim?'<g class="eye">':'<g>';
+  return g+'<ellipse cx="'+cx+'" cy="117" rx="13" ry="16" fill="#fff" stroke="'+O+'" stroke-width="2.5"/>'
+  +'<ellipse cx="'+cx+'" cy="119" rx="10.5" ry="13" fill="url(#ir'+m+')"/><ellipse cx="'+cx+'" cy="120" rx="4.5" ry="7" fill="#1a1420"/>'
+  +'<circle cx="'+(cx-4)+'" cy="111" r="4.6" fill="#fff"/><circle cx="'+(cx+4.5)+'" cy="125" r="2.3" fill="#fff" opacity=".9"/>'
+  +'<path d="M'+(cx-14)+' 108 Q'+cx+' 97 '+(cx+14)+' 108" fill="none" stroke="'+O+'" stroke-width="4.5" stroke-linecap="round"/></g>'}
+ const lash=m?'<path d="M61 108 l-6 -4 M63 104 l-4 -6 M139 108 l6 -4 M137 104 l4 -6" stroke="'+O+'" stroke-width="2.5" stroke-linecap="round"/>':'<path d="M64 95 q9 -6 18 -2 M136 95 q-9 -6 -18 -2" fill="none" stroke="'+O+'" stroke-width="3" stroke-linecap="round"/>';
+ const head='<path d="M44 94 Q40 46 54 38 Q72 48 90 68 Z" fill="'+F+'"'+S+'/><path d="M156 94 Q160 46 146 38 Q128 48 110 68 Z" fill="'+F+'"'+S+'/>'
+ +'<path d="M52 82 Q50 56 57 50 Q68 58 78 70 Z" fill="#f2a6a0"/><path d="M148 82 Q150 56 143 50 Q132 58 122 70 Z" fill="#f2a6a0"/>'
+ +'<ellipse cx="100" cy="114" rx="64" ry="56" fill="'+F+'"'+S+'/>'
+ +'<path d="M39 110 L27 117 L38 122 L29 131 L43 132" fill="'+F+'"'+S+'/><path d="M161 110 L173 117 L162 122 L171 131 L157 132" fill="'+F+'"'+S+'/>'
+ +'<path d="M120 62 Q150 70 160 104 Q150 84 124 74 Z" fill="#000" opacity=".06"/>'
+ +eye(76)+eye(124)+lash
+ +'<ellipse cx="55" cy="140" rx="12" ry="7" fill="#f58f8f" opacity=".55"/><ellipse cx="145" cy="140" rx="12" ry="7" fill="#f58f8f" opacity=".55"/>'
+ +'<path d="M96 134 L104 134 L100 139 Z" fill="#e58f86" stroke="'+O+'" stroke-width="1.5" stroke-linejoin="round"/>'
+ +'<path d="M100 139 Q94 149 85 143 M100 139 Q106 149 115 143" fill="none" stroke="'+O+'" stroke-width="2.6" stroke-linecap="round"/>'
+ +'<path d="M104 144 l2.2 5 l2.2 -5" fill="#fff" stroke="'+O+'" stroke-width="1.3" stroke-linejoin="round"/>'
+ +'<path d="M30 138 H12 M32 146 H16 M170 138 H188 M168 146 H184" stroke="#b9ad98" stroke-width="2" stroke-linecap="round"/>'
+ +'<g transform="translate(0,-12)">'+hat(r,m)+'</g>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -12 200 272" width="200" height="272">'
+ +'<defs><linearGradient id="ir'+m+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+I[0]+'"/><stop offset="1" stop-color="'+I[1]+'"/></linearGradient>'
+ +'<radialGradient id="bg'+m+'" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#3a5a4b"/><stop offset="1" stop-color="#1f3229"/></radialGradient></defs>'
+ +'<circle cx="100" cy="132" r="98" fill="url(#bg'+m+')" stroke="#b8a878" stroke-opacity=".55" stroke-width="2"/>'
+ +'<ellipse cx="100" cy="252" rx="52" ry="6" fill="#000" opacity=".28"/>'
+ +'<path d="M140 228 Q184 226 174 186" fill="none" stroke="'+O+'" stroke-width="18" stroke-linecap="round"/><path d="M140 228 Q184 226 174 186" fill="none" stroke="'+F+'" stroke-width="12" stroke-linecap="round"/>'
+ +'<ellipse cx="80" cy="246" rx="15" ry="8" fill="'+F+'"'+S+'/><ellipse cx="120" cy="246" rx="15" ry="8" fill="'+F+'"'+S+'/>'
+ +'<path d="M66 164 Q100 150 134 164 L150 240 Q100 252 50 240 Z" fill="'+C+'"'+S+'/>'
+ +'<path d="M116 158 Q128 160 134 164 L150 240 Q130 246 112 247 Z" fill="#000" opacity=".15"/>'
+ +'<path d="M53 229 Q100 241 147 229" fill="none" stroke="#f1d27a" stroke-width="5" stroke-linecap="round"/>'
+ +'<path d="M83 160 L100 188 L117 160" fill="none" stroke="'+O+'" stroke-width="10" stroke-linejoin="round"/><path d="M83 160 L100 188 L117 160" fill="none" stroke="#fff7e6" stroke-width="5" stroke-linejoin="round"/>'
+ +'<rect x="57" y="198" width="86" height="12" rx="3" fill="#f1d27a" stroke="'+O+'" stroke-width="2.5"/><rect x="92" y="195" width="16" height="18" rx="3" fill="#fff7e6" stroke="'+O+'" stroke-width="2.5"/>'
+ +'<path d="M68 166 Q34 180 37 214 L65 211 Q61 191 79 178 Z" fill="'+C+'"'+S+'/><path d="M132 166 Q166 180 163 214 L135 211 Q139 191 121 178 Z" fill="'+C+'"'+S+'/>'
+ +'<path d="M38 212 L64 209 M162 212 L136 209" stroke="#fff7e6" stroke-width="6" stroke-linecap="round"/>'
+ +'<circle cx="51" cy="219" r="10" fill="'+F+'"'+S+'/><circle cx="149" cy="219" r="10" fill="'+F+'"'+S+'/>'
+ +'<circle cx="153" cy="206" r="12.5" fill="#f1c84a" stroke="'+O+'" stroke-width="2.5"/><rect x="148.5" y="201.5" width="9" height="9" fill="#fff7e6" stroke="'+O+'" stroke-width="1.5"/>'
+ +'<path d="M174 178 l2.5 7 l7 2.5 l-7 2.5 l-2.5 7 l-2.5 -7 l-7 -2.5 l7 -2.5 z" fill="#fff"/><path d="M30 172 l1.6 4.5 l4.5 1.6 l-4.5 1.6 l-1.6 4.5 l-1.6 -4.5 l-4.5 -1.6 l4.5 -1.6 z" fill="#fff" opacity=".8"/>'
+ +head+'</svg>';
 }
 const app=document.getElementById('app');
 let i=0,ans=[];
 function home(){
  i=0;ans=[];
- app.innerHTML='<div style="display:flex;justify-content:center"><div class="cat bob" style="margin:8px 0">'+catSVG(4,true,0).replace('width="200" height="260"','width="150" height="195"')+'</div><div class="cat bob" style="margin:8px 0;animation-delay:.6s">'+catSVG(5,true,1).replace('width="200" height="260"','width="150" height="195"')+'</div></div><h1>管钱这件事<br>你官居几品?</h1><p class="sub">8 题 · 1 分钟 · 不填名字不填金额<br>选一个版本开始</p>'
+ app.innerHTML='<div style="display:flex;justify-content:center"><div class="cat bob" style="margin:8px 0">'+catSVG(4,true,0).replace('width="200" height="272"','width="150" height="204"')+'</div><div class="cat bob" style="margin:8px 0;animation-delay:.6s">'+catSVG(5,true,1).replace('width="200" height="272"','width="150" height="204"')+'</div></div><h1>管钱这件事<br>你官居几品?</h1><p class="sub">8 题 · 1 分钟 · 不填名字不填金额<br>选一个版本开始</p>'
  +'<div id="modes"><button class="btn" id="start">上朝<br><small>前朝版</small></button><button class="btn" id="start2">入宫<br><small>后宫版</small></button></div>'+foot();
  document.getElementById('start').onclick=()=>{mode=0;ask()};document.getElementById('start2').onclick=()=>{mode=1;ask()};
 }
 function ask(){
  const q=Q[i];
- app.innerHTML='<div class="cat" id="c" style="width:110px;height:143px">'+catSVG(Math.min(5,Math.floor(i*6/Q.length)),true)+'</div>'
+ app.innerHTML='<div class="cat" id="c" style="width:110px;height:150px">'+catSVG(Math.min(5,Math.floor(i*6/Q.length)),true)+'</div>'
  +'<div class="bar"><i id="pb"></i></div><div class="slide"><div class="qn">第 '+(i+1)+' / '+Q.length+' 题 · '+DIMS[q.d]+'</div><div class="qt">'+q.t+'</div>'
  +q.o.map((o,j)=>'<button class="opt" data-j="'+j+'">'+o[0]+'</button>').join('')+'</div>';
  requestAnimationFrame(()=>{const p=document.getElementById('pb');if(p)p.style.width=(i/Q.length*100)+'%'});
@@ -171,16 +187,16 @@ function card(s){
  x.fillStyle='#0f1815';x.fillRect(0,0,W,H);x.strokeStyle='#b8a878';x.lineWidth=6;x.strokeRect(36,36,W-72,H-72);x.lineWidth=2;x.strokeRect(54,54,W-108,H-108);
  x.textAlign='center';x.fillStyle='#7a9676';x.font='40px '+S;x.fillText(mode?'管钱这件事,我在后宫位居':'管钱这件事,我在朝中官居',W/2,150);
  const img=new Image();
- img.onload=()=>{x.drawImage(img,W/2-215,180,430,559);
+ img.onload=()=>{x.drawImage(img,W/2-205,172,410,558);
   x.fillStyle='#b8a878';x.font='900 140px '+F;x.fillText(R.n,W/2,890);
   x.fillStyle='#7a9676';x.font='44px '+S;x.fillText('— '+R.p+' —',W/2,960);
-  x.fillStyle='#e8e2d0';x.font='42px '+S;x.fillText('「'+R.g+'」',W/2,1040);
-  DIMS.forEach((n,k)=>{const y=1110+k*52;x.textAlign='left';x.fillStyle='#d8d2c0';x.font='34px '+S;x.fillText(n,150,y+12);
+  x.fillStyle='#e8e2d0';x.font='40px '+S;const k=R.g.indexOf('。'),L=(k>0&&k<R.g.length-1)?[R.g.slice(0,k+1),R.g.slice(k+1)]:[R.g];L.forEach((s2,n)=>x.fillText((n===0?'「':'')+s2+(n===L.length-1?'」':''),W/2,(L.length>1?1022:1045)+n*54));
+  DIMS.forEach((n,k)=>{const y=1140+k*50;x.textAlign='left';x.fillStyle='#d8d2c0';x.font='34px '+S;x.fillText(n,150,y+12);
    x.fillStyle='#1d2a25';x.fillRect(360,y-12,480,24);x.fillStyle='#7a9676';x.fillRect(360,y-12,480*s.d[k]/6,24);
    x.textAlign='right';x.fillStyle='#b8a878';x.fillText(s.d[k]+'/6',930,y+12)});
   x.textAlign='center';x.fillStyle='#9aa596';x.font='34px '+S;x.fillText('你是几品?来测 · 站名待定',W/2,1362);
   res(c.toDataURL('image/png'))};
- img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(catSVG(s.r,false).replace('width="200" height="260"','width="430" height="559"'));
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(catSVG(s.r,false).replace('width="200" height="272"','width="410" height="558"'));
  });
 }
 function foot(){return '<footer>测试版 · 好玩的小测试,不是理财建议 · 答案只留在你这台手机上,不会上传。</footer>'}
