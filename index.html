@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>管钱这件事,你在朝中官居几品?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f1815;color:#d8d2c0;font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+main{max-width:520px;margin:0 auto;padding:20px 18px 40px;min-height:100vh}
+h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:28px;line-height:1.35;margin:10px 0 8px;color:#e8e2d0;text-align:center}
+.sub{text-align:center;color:#9aa596;margin:0 0 18px}
+.cat{width:200px;height:200px;margin:8px auto;display:block}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hop{animation:hop .45s ease}
+@keyframes hop{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-18px) scale(1.06,.94)}100%{transform:translateY(0) scale(1)}}
+.eye{transform-origin:center;transform-box:fill-box;animation:blink 4s infinite}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.btn{display:block;width:100%;font:inherit;font-weight:700;font-size:17px;padding:14px;border:0;border-radius:12px;background:#b8a878;color:#0f1815;cursor:pointer;margin-top:14px}
+.btn.ghost{background:transparent;color:#b8a878;border:1px solid #b8a878}
+.bar{height:6px;background:#1d2a25;border-radius:3px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:#b8a878;width:0;transition:width .35s}
+.qn{font-family:"JetBrains Mono",Menlo,monospace;color:#7a9676;font-size:13px}
+.qt{font-size:20px;font-weight:700;color:#e8e2d0;margin:4px 0 14px;line-height:1.5}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:#d8d2c0;background:#16221e;border:1px solid #2a3a33;border-radius:12px;padding:13px 14px;margin:0 0 10px;cursor:pointer;transition:transform .12s,border-color .12s}
+.opt:active{transform:scale(.98);border-color:#b8a878}
+.slide{animation:slide .3s ease}
+@keyframes slide{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.pin{font-family:"JetBrains Mono",Menlo,monospace;color:#7a9676;text-align:center;letter-spacing:2px;margin:0}
+.rank{font-family:"Noto Serif SC","Songti SC",serif;font-size:48px;font-weight:900;color:#b8a878;text-align:center;line-height:1.2;margin:0;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.tag{text-align:center;color:#e8e2d0;margin:6px 0 16px}
+.dim{display:grid;grid-template-columns:5.2em 1fr 2.2em;gap:8px;align-items:center;margin:8px 0}
+.dim b{font-weight:600}.dim .t{height:10px;background:#1d2a25;border-radius:5px;overflow:hidden}
+.dim .t i{display:block;height:100%;background:#7a9676;width:0;transition:width .9s ease .3s}
+.dim span{font-family:"JetBrains Mono",Menlo,monospace;text-align:right;color:#b8a878}
+.card{background:#16221e;border:1px solid #2a3a33;border-radius:12px;padding:12px 14px;margin:12px 0}
+.card h2{font-size:15px;margin:0 0 4px;color:#7a9676}
+.warn{border:1px solid #9c6b5a;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px}
+.coin{position:fixed;top:-30px;width:18px;height:18px;border-radius:50%;background:#b8a878;border:2px solid #8f8258;animation:fall linear forwards;pointer-events:none;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+#share img{width:100%;border-radius:12px;border:1px solid #2a3a33;margin-top:12px}
+.hint{text-align:center;color:#9aa596;font-size:14px;margin:8px 0}
+footer{margin-top:26px;color:#6f7a6c;font-size:12px;border-top:1px solid #2a3a33;padding-top:10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const DIMS=['存粮','护甲','生财','心中有数'];
+const Q=[
+{d:0,t:'发薪日当天,你第一件事是?',o:[['先转一笔去存起来',3],['先把卡债还掉',2],['先吃一顿好的犒赏自己',1],['月底才知道还剩多少',0]]},
+{d:0,t:'突然要用一笔钱,大约三个月的开销那么多。你?',o:[['户口里直接拿得出',3],['要动到投资的钱',2],['要跟家人朋友开口',1],['先刷卡再说',0]]},
+{d:1,t:'你的医药卡,一年最多赔多少?',o:[['说得出数字',3],['大概知道',2],['有卡,但不知道',1],['我有没有卡来着?',0]]},
+{d:1,t:'卖保险的朋友向你推一份新保单。你?',o:[['先要文件,回家自己看',3],['问几句再决定',2],['已读不回',1],['朋友嘛,签了',0]]},
+{d:2,t:'朋友说有个东西,一个月稳赚 10%。你?',o:[['先问钱从哪里来,多半不碰',3],['假装没看到',2],['小小试一点',1],['冲!',0]]},
+{d:2,t:'你投资的方式比较像?',o:[['每月固定买,不看盘',3],['有闲钱才买',2],['看到别人赚了才买',1],['还没开始',0]]},
+{d:3,t:'上个月你一共花了多少钱?',o:[['说得出,误差一两百',3],['大概有个数',2],['要查一下',1],['不敢查',0]]},
+{d:3,t:'你现在一共有多少钱?(存款加投资)',o:[['我有一张表',3],['心里有数',2],['很久没算了',1],['不知道',0]]}
+];
+const RANK=[
+{n:'月光游侠',p:'未入品',g:'俸禄到手,三日散尽,江湖很快乐。',min:0},
+{n:'账房学徒',p:'九品',g:'开始记账了,算盘还不太熟。',min:5},
+{n:'钱庄掌柜',p:'七品',g:'自家的账管得住,偶尔手痒。',min:10},
+{n:'户部主事',p:'五品',g:'钱去了哪里,你大多说得清。',min:14},
+{n:'户部尚书',p:'二品',g:'一国钱粮交给你,皇上睡得着。',min:18},
+{n:'国师',p:'一品',g:'不看盘,不慌张,钱自己会长大。',min:22}
+];
+const TIP=['先存一笔备用金。一般的说法是 3 到 6 个月的开销。','找出你的保单,看一眼保额和限额写多少。','每个月固定投一小笔,先看清楚收多少费用。','把上个月的结单看一遍,只看总数就好。'];
+const PRAISE=['粮仓是满的,遇事不慌。','盔甲穿得整齐,知道自己保了什么。','懂得让钱自己干活。','自己的账,自己最清楚。'];
+
+function hat(r){
+ const H=[
+ '<path d="M30 62 L100 14 L170 62 Z" fill="#c9a66b" stroke="#8a6d3b" stroke-width="3"/>',
+ '<path d="M58 60 Q100 8 142 60 Z" fill="#6f8f8a" stroke="#3f5a56" stroke-width="3"/><circle cx="100" cy="22" r="6" fill="#e8e2d0"/>',
+ '<path d="M56 60 Q100 4 144 60 Z" fill="#2b2b2b" stroke="#111" stroke-width="3"/><circle cx="100" cy="18" r="7" fill="#c0392b"/>',
+ '<rect x="62" y="30" width="76" height="32" rx="8" fill="#1c1c1c"/><rect x="74" y="12" width="52" height="24" rx="8" fill="#1c1c1c"/><ellipse cx="38" cy="50" rx="26" ry="7" fill="#1c1c1c"/><ellipse cx="162" cy="50" rx="26" ry="7" fill="#1c1c1c"/>',
+ '<rect x="62" y="30" width="76" height="32" rx="8" fill="#1c1c1c"/><rect x="74" y="10" width="52" height="26" rx="8" fill="#1c1c1c"/><ellipse cx="34" cy="50" rx="30" ry="7" fill="#1c1c1c"/><ellipse cx="166" cy="50" rx="30" ry="7" fill="#1c1c1c"/><rect x="88" y="38" width="24" height="14" rx="3" fill="#b8a878"/>',
+ '<path d="M66 62 L76 6 L124 6 L134 62 Z" fill="#5b3f8c" stroke="#b8a878" stroke-width="3"/><path d="M100 16 l5 11 12 1 -9 8 3 12 -11 -6 -11 6 3 -12 -9 -8 12 -1z" fill="#b8a878"/>'
+ ];
+ return H[r];
+}
+function catSVG(r,anim){
+ const e=anim?' class="eye"':'';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">'
+ +'<path d="M46 96 L52 46 L88 74 Z" fill="#e8e2d0"/><path d="M154 96 L148 46 L112 74 Z" fill="#e8e2d0"/>'
+ +'<path d="M56 82 L58 58 L76 74 Z" fill="#e3a9a0"/><path d="M144 82 L142 58 L124 74 Z" fill="#e3a9a0"/>'
+ +'<ellipse cx="100" cy="126" rx="66" ry="58" fill="#e8e2d0"/>'
+ +'<ellipse'+e+' cx="76" cy="120" rx="8" ry="11" fill="#1a1a1a"/><ellipse'+e+' cx="124" cy="120" rx="8" ry="11" fill="#1a1a1a"/>'
+ +'<circle cx="79" cy="116" r="3" fill="#fff"/><circle cx="127" cy="116" r="3" fill="#fff"/>'
+ +'<ellipse cx="60" cy="140" rx="10" ry="6" fill="#e3a9a0" opacity=".7"/><ellipse cx="140" cy="140" rx="10" ry="6" fill="#e3a9a0" opacity=".7"/>'
+ +'<path d="M95 136 L105 136 L100 142 Z" fill="#c97b70"/><path d="M100 142 Q92 152 84 146 M100 142 Q108 152 116 146" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/>'
+ +'<path d="M40 128 H16 M42 138 H20 M160 128 H184 M158 138 H180" stroke="#8a8676" stroke-width="2" stroke-linecap="round"/>'
+ +hat(r)+'</svg>';
+}
+const app=document.getElementById('app');
+let i=0,ans=[];
+function home(){
+ i=0;ans=[];
+ app.innerHTML='<div class="cat bob">'+catSVG(3,true)+'</div><h1>管钱这件事<br>你在朝中官居几品?</h1><p class="sub">8 题 · 1 分钟 · 不填名字不填金额</p>'
+ +'<button class="btn" id="start">上朝</button>'+foot();
+ document.getElementById('start').onclick=ask;
+}
+function ask(){
+ const q=Q[i];
+ app.innerHTML='<div class="cat" id="c" style="width:120px;height:120px">'+catSVG(Math.min(5,Math.floor(i*6/Q.length)),true).replace('width="200" height="200"','width="120" height="120"')+'</div>'
+ +'<div class="bar"><i id="pb"></i></div><div class="slide"><div class="qn">第 '+(i+1)+' / '+Q.length+' 题 · '+DIMS[q.d]+'</div><div class="qt">'+q.t+'</div>'
+ +q.o.map((o,j)=>'<button class="opt" data-j="'+j+'">'+o[0]+'</button>').join('')+'</div>';
+ requestAnimationFrame(()=>{const p=document.getElementById('pb');if(p)p.style.width=(i/Q.length*100)+'%'});
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.j));
+}
+function pick(j){
+ if(ans[i]!==undefined)return;ans[i]=j;document.getElementById('c').classList.add('hop');
+ setTimeout(()=>{i++;i<Q.length?ask():show()},260);
+}
+function score(a){
+ const d=[0,0,0,0];let t=0;a.forEach((j,k)=>{const s=Q[k].o[j][1];d[Q[k].d]+=s;t+=s});
+ let r=0;RANK.forEach((x,k)=>{if(t>=x.min)r=k});
+ let hi=0,lo=0;d.forEach((v,k)=>{if(v>d[hi])hi=k;if(v<d[lo])lo=k});
+ return {d,t,r,hi,lo};
+}
+function coins(){for(let k=0;k<22;k++){const c=document.createElement('i');c.className='coin';c.style.left=(Math.random()*96)+'vw';c.style.animationDuration=(1.4+Math.random()*1.6)+'s';c.style.animationDelay=(Math.random()*.6)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4000)}}
+function show(){
+ const s=score(ans),R=RANK[s.r];window._s=s;
+ app.innerHTML='<p class="pin">圣旨到</p><div class="cat bob">'+catSVG(s.r,true)+'</div><p class="rank">'+R.n+'</p><p class="pin">'+R.p+'</p><p class="tag">「'+R.g+'」</p>'
+ +'<div class="card">'+DIMS.map((n,k)=>'<div class="dim"><b>'+n+'</b><div class="t"><i data-w="'+(s.d[k]/6*100)+'"></i></div><span>'+s.d[k]+'/6</span></div>').join('')+'</div>'
+ +'<div class="card"><h2>你最强的一项:'+DIMS[s.hi]+'</h2>'+PRAISE[s.hi]+'</div>'
+ +(s.t>=22?'':'<div class="card"><h2>想升一品,先练:'+DIMS[s.lo]+'</h2>'+TIP[s.lo]+'</div>')
+ +'<button class="btn" id="mk">生成我的官牌(可分享)</button><div id="share"></div><button class="btn ghost" id="again">再测一次</button>'
+ +'<div class="warn">这是个好玩的小测试,不是理财建议。它不知道你的年龄、收入和家庭,所以不会告诉你该买什么、买多少。想照自己的情况算清楚,找持牌的理财规划师,见面前先到证监会网站查牌照。本站不收规划师和保险代理的钱。</div>'+foot();
+ setTimeout(()=>app.querySelectorAll('.dim i').forEach(x=>x.style.width=x.dataset.w+'%'),60);
+ coins();
+ document.getElementById('again').onclick=home;
+ document.getElementById('mk').onclick=()=>card(s).then(u=>{document.getElementById('share').innerHTML='<img alt="我的官牌" src="'+u+'"><p class="hint">长按图片保存,发给朋友:你是几品?</p>'});
+}
+function card(s){
+ return new Promise(res=>{
+ const R=RANK[s.r],W=1080,H=1440,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const F='"Noto Serif SC","Songti SC",serif',S='"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+ x.fillStyle='#0f1815';x.fillRect(0,0,W,H);x.strokeStyle='#b8a878';x.lineWidth=6;x.strokeRect(36,36,W-72,H-72);x.lineWidth=2;x.strokeRect(54,54,W-108,H-108);
+ x.textAlign='center';x.fillStyle='#7a9676';x.font='40px '+S;x.fillText('管钱这件事,我在朝中官居',W/2,170);
+ const img=new Image();
+ img.onload=()=>{x.drawImage(img,W/2-260,210,520,520);
+  x.fillStyle='#b8a878';x.font='900 150px '+F;x.fillText(R.n,W/2,890);
+  x.fillStyle='#7a9676';x.font='44px '+S;x.fillText('— '+R.p+' —',W/2,960);
+  x.fillStyle='#e8e2d0';x.font='42px '+S;x.fillText('「'+R.g+'」',W/2,1040);
+  DIMS.forEach((n,k)=>{const y=1110+k*52;x.textAlign='left';x.fillStyle='#d8d2c0';x.font='34px '+S;x.fillText(n,150,y+12);
+   x.fillStyle='#1d2a25';x.fillRect(360,y-12,480,24);x.fillStyle='#7a9676';x.fillRect(360,y-12,480*s.d[k]/6,24);
+   x.textAlign='right';x.fillStyle='#b8a878';x.fillText(s.d[k]+'/6',930,y+12)});
+  x.textAlign='center';x.fillStyle='#9aa596';x.font='34px '+S;x.fillText('你是几品?来测 · 站名待定',W/2,1362);
+  res(c.toDataURL('image/png'))};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(catSVG(s.r,false).replace('width="200" height="200"','width="520" height="520"'));
+ });
+}
+function foot(){return '<footer>测试版 · 好玩的小测试,不是理财建议 · 答案只留在你这台手机上,不会上传。</footer>'}
+home();
+</script>
+</body>
+</html>
